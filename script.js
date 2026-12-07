@@ -39,7 +39,7 @@ const gsap = window.gsap;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (gsap && !reduceMotion) {
-  const mouseMascot = document.querySelector(".mouse-mascot");
+  const trailCanvas = document.querySelector(".pointer-trail");
   const accentWord = document.querySelector(".accent-word");
   const titleLetters = [];
 
@@ -57,28 +57,60 @@ if (gsap && !reduceMotion) {
     accentWord.firstChild.replaceWith(letters);
   }
 
-  if (mouseMascot && window.matchMedia("(pointer: fine)").matches) {
-    const emoji = mouseMascot.querySelector(".mouse-mascot__emoji");
-    const pupils = [...mouseMascot.querySelectorAll(".mouse-mascot__pupil")].map((pupil) => ({
-      x: gsap.quickTo(pupil, "x", { duration: 0.12, ease: "power2.out" }),
-      y: gsap.quickTo(pupil, "y", { duration: 0.12, ease: "power2.out" }),
-    }));
-    const moveX = gsap.quickTo(mouseMascot, "x", { duration: 0.24, ease: "power3.out" });
-    const moveY = gsap.quickTo(mouseMascot, "y", { duration: 0.24, ease: "power3.out" });
-    const tilt = gsap.quickTo(emoji, "rotation", { duration: 0.32, ease: "power3.out" });
+  if (trailCanvas && window.matchMedia("(pointer: fine)").matches) {
+    const context = trailCanvas.getContext("2d", { alpha: true });
+    const trail = [];
+    let trailFrame = 0;
+    let trailWidth = 0;
+    let trailHeight = 0;
+    const resizeTrail = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      trailWidth = window.innerWidth;
+      trailHeight = window.innerHeight;
+      trailCanvas.width = Math.round(trailWidth * ratio);
+      trailCanvas.height = Math.round(trailHeight * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+    const drawTrail = () => {
+      context.clearRect(0, 0, trailWidth, trailHeight);
+      for (const point of trail) point.life -= 0.027;
+      while (trail.length && trail[0].life <= 0) trail.shift();
+      if (trail.length > 1) {
+        for (let i = 1; i < trail.length; i += 1) {
+          const previous = trail[i - 1];
+          const point = trail[i];
+          const life = (previous.life + point.life) * 0.5;
+          context.beginPath();
+          context.moveTo(previous.x, previous.y);
+          context.lineTo(point.x, point.y);
+          context.lineWidth = 1.2 + life * 2.8;
+          context.lineCap = "round";
+          context.strokeStyle = `rgba(130, 230, 220, ${life * 0.46})`;
+          context.shadowColor = `rgba(130, 183, 255, ${life * 0.8})`;
+          context.shadowBlur = life * 15;
+          context.stroke();
+        }
+        context.shadowBlur = 0;
+        const tip = trail[trail.length - 1];
+        const glow = context.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 22);
+        glow.addColorStop(0, `rgba(190, 255, 238, ${tip.life * 0.32})`);
+        glow.addColorStop(1, "rgba(109, 224, 218, 0)");
+        context.fillStyle = glow;
+        context.beginPath();
+        context.arc(tip.x, tip.y, 22, 0, Math.PI * 2);
+        context.fill();
+      }
+      if (trail.length) trailFrame = requestAnimationFrame(drawTrail);
+      else trailFrame = 0;
+    };
+    resizeTrail();
+    window.addEventListener("resize", resizeTrail, { passive: true });
+
     const animateLetters = (event) => {
       if (event.pointerType === "touch") return;
-      mouseMascot.classList.add("is-visible");
-      moveX(event.clientX);
-      moveY(event.clientY);
-      tilt(Math.max(-15, Math.min(15, event.movementX * 1.8)));
-
-      const gazeX = event.clientX - (gsap.getProperty(mouseMascot, "x") + 58);
-      const gazeY = event.clientY - (gsap.getProperty(mouseMascot, "y") - 54);
-      const gazeLength = Math.hypot(gazeX, gazeY) || 1;
-      const pupilX = (gazeX / gazeLength) * 3.7;
-      const pupilY = (gazeY / gazeLength) * 3.7;
-      pupils.forEach((pupil) => { pupil.x(pupilX); pupil.y(pupilY); });
+      trail.push({ x: event.clientX, y: event.clientY, life: 1 });
+      if (trail.length > 32) trail.shift();
+      if (!trailFrame) trailFrame = requestAnimationFrame(drawTrail);
 
       for (const letter of titleLetters) {
         const bounds = letter.getBoundingClientRect();
@@ -94,9 +126,11 @@ if (gsap && !reduceMotion) {
     };
 
     window.addEventListener("pointermove", animateLetters, { passive: true });
-    window.addEventListener("pointerdown", () => gsap.to(emoji, { scale: 0.82, duration: 0.16, overwrite: true }));
-    window.addEventListener("pointerup", () => gsap.to(emoji, { scale: 1, duration: 0.38, ease: "elastic.out(1, 0.45)", overwrite: true }));
-    document.documentElement.addEventListener("pointerleave", () => mouseMascot.classList.remove("is-visible"));
+    window.addEventListener("pagehide", () => {
+      cancelAnimationFrame(trailFrame);
+      window.removeEventListener("resize", resizeTrail);
+      window.removeEventListener("pointermove", animateLetters);
+    }, { once: true });
   }
 
   const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
