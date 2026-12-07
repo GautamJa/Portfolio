@@ -39,7 +39,7 @@ const gsap = window.gsap;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (gsap && !reduceMotion) {
-  const cursorOrbit = document.querySelector(".cursor-orbit");
+  const mouseMascot = document.querySelector(".mouse-mascot");
   const accentWord = document.querySelector(".accent-word");
   const titleLetters = [];
 
@@ -57,16 +57,17 @@ if (gsap && !reduceMotion) {
     accentWord.firstChild.replaceWith(letters);
   }
 
-  if (cursorOrbit && window.matchMedia("(pointer: fine)").matches) {
-    const moveX = gsap.quickTo(cursorOrbit, "x", { duration: 0.18, ease: "power3.out" });
-    const moveY = gsap.quickTo(cursorOrbit, "y", { duration: 0.18, ease: "power3.out" });
-    const rotate = gsap.quickTo(cursorOrbit.querySelector(".cursor-orbit__ring"), "rotation", { duration: 0.3, ease: "power2.out" });
+  if (mouseMascot && window.matchMedia("(pointer: fine)").matches) {
+    const emoji = mouseMascot.querySelector(".mouse-mascot__emoji");
+    const moveX = gsap.quickTo(mouseMascot, "x", { duration: 0.24, ease: "power3.out" });
+    const moveY = gsap.quickTo(mouseMascot, "y", { duration: 0.24, ease: "power3.out" });
+    const tilt = gsap.quickTo(emoji, "rotation", { duration: 0.32, ease: "power3.out" });
     const animateLetters = (event) => {
       if (event.pointerType === "touch") return;
-      cursorOrbit.classList.add("is-visible");
+      mouseMascot.classList.add("is-visible");
       moveX(event.clientX);
       moveY(event.clientY);
-      rotate(Math.sin(event.movementX * 0.03) * 12 + Math.cos(event.movementY * 0.03) * 12);
+      tilt(Math.max(-15, Math.min(15, event.movementX * 1.8)));
 
       for (const letter of titleLetters) {
         const bounds = letter.getBoundingClientRect();
@@ -82,10 +83,9 @@ if (gsap && !reduceMotion) {
     };
 
     window.addEventListener("pointermove", animateLetters, { passive: true });
-    window.addEventListener("pointerdown", () => gsap.to(cursorOrbit.querySelector(".cursor-orbit__ring"), { scale: 0.82, duration: 0.16, overwrite: true }));
-    window.addEventListener("pointerup", () => gsap.to(cursorOrbit.querySelector(".cursor-orbit__ring"), { scale: 1, duration: 0.32, ease: "elastic.out(1, 0.55)", overwrite: true }));
-    document.documentElement.addEventListener("pointerleave", () => cursorOrbit.classList.remove("is-visible"));
-    document.documentElement.addEventListener("pointerenter", () => cursorOrbit.classList.add("is-visible"));
+    window.addEventListener("pointerdown", () => gsap.to(emoji, { scale: 0.82, duration: 0.16, overwrite: true }));
+    window.addEventListener("pointerup", () => gsap.to(emoji, { scale: 1, duration: 0.38, ease: "elastic.out(1, 0.45)", overwrite: true }));
+    document.documentElement.addEventListener("pointerleave", () => mouseMascot.classList.remove("is-visible"));
   }
 
   const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
