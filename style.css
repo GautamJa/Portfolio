@@ -124,6 +124,9 @@ button { font: inherit; }
 
 .project-card--hostel .project-card__visual { background: #080b12; }
 .project-screenshot--hostel { padding: 0; object-fit: contain; background: #080b12; }
+.hostel-screenshot__detail { position: absolute; z-index: 2; right: 4.5%; bottom: 7%; width: 39%; aspect-ratio: 1.58; overflow: hidden; border: 2px solid rgba(238, 244, 255, .76); border-radius: 5px; background: #080b12; box-shadow: 0 14px 36px rgba(0, 0, 0, .56), 0 0 24px rgba(130, 183, 255, .15); transform: perspective(800px) rotateY(-7deg) rotateX(2deg); animation: hostel-preview-float 5.8s ease-in-out infinite; pointer-events: none; }
+.hostel-screenshot__detail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hostel-screenshot__caption { position: absolute; right: 0; bottom: 0; padding: 5px 7px; color: #eff4ff; background: rgba(8, 11, 18, .82); font: 7px var(--mono); letter-spacing: .09em; }
 
 .project-card--crop .project-card__visual { background: radial-gradient(circle at 50% 50%, #355a38 0, #17251d 40%, #0d1516 75%); }
 .crop-art { width: 76%; height: 76%; position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(220,255,196,.18); background: linear-gradient(135deg, rgba(147,204,91,.11), rgba(16,37,32,.1)); transform: rotate(2deg); }
@@ -201,6 +204,7 @@ button { font: inherit; }
 @keyframes orbit-breathe { 0%, 100% { rotate: 0deg; scale: 1; } 50% { rotate: 5deg; scale: 1.04; } }
 @keyframes orbit-counter { to { rotate: 360deg; } }
 @keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes hostel-preview-float { 0%, 100% { transform: perspective(800px) rotateY(-7deg) rotateX(2deg) translateY(0); } 50% { transform: perspective(800px) rotateY(-7deg) rotateX(2deg) translateY(-6px); } }
 
 @media (max-width: 900px) {
   .hero { min-height: auto; padding-top: 72px; grid-template-columns: 1fr .85fr; gap: 18px; }
