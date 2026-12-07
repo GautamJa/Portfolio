@@ -40,23 +40,6 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 if (gsap && !reduceMotion) {
   const trailCanvas = document.querySelector(".pointer-trail");
-  const accentWord = document.querySelector(".accent-word");
-  const titleLetters = [];
-
-  if (accentWord?.firstChild?.nodeType === Node.TEXT_NODE) {
-    const word = accentWord.firstChild.textContent;
-    const letters = document.createDocumentFragment();
-    for (const character of word) {
-      const letter = document.createElement("span");
-      letter.className = "magnetic-letter";
-      letter.setAttribute("aria-hidden", "true");
-      letter.textContent = character;
-      letters.append(letter);
-      titleLetters.push(letter);
-    }
-    accentWord.firstChild.replaceWith(letters);
-  }
-
   if (trailCanvas && window.matchMedia("(pointer: fine)").matches) {
     const context = trailCanvas.getContext("2d", { alpha: true });
     const trail = [];
@@ -106,30 +89,102 @@ if (gsap && !reduceMotion) {
     resizeTrail();
     window.addEventListener("resize", resizeTrail, { passive: true });
 
-    const animateLetters = (event) => {
+    const textTargets = document.querySelectorAll("h1, h2, h3, p, .site-nav a, .button, .text-link, .project-links a, .tag-row span, .skill-pills span, .contact-email, .contact-bottom > a, .social-links a, .back-top, .wordmark > span:last-child, .section-aside, .project-number, .project-type");
+    const magneticWords = [];
+    const walkerFilter = {
+      acceptNode(node) {
+        if (!node.nodeValue.trim() || node.parentElement.closest("[aria-hidden='true'], script, style, .magnetic-letter")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    };
+    textTargets.forEach((target) => {
+      const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, walkerFilter);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((node) => {
+        const fragment = document.createDocumentFragment();
+        node.nodeValue.split(/(\s+)/u).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/u.test(part)) {
+            fragment.append(document.createTextNode(part));
+            return;
+          }
+          const word = document.createElement("span");
+          word.className = "magnetic-word";
+          for (const character of part) {
+            const letter = document.createElement("span");
+            letter.className = "magnetic-letter";
+            letter.textContent = character;
+            word.append(letter);
+          }
+          fragment.append(word);
+          magneticWords.push(word);
+        });
+        node.replaceWith(fragment);
+      });
+    });
+
+    const nearbyWords = new Set();
+    const magneticObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          nearbyWords.add(entry.target);
+          return;
+        }
+        nearbyWords.delete(entry.target);
+        entry.target.classList.remove("is-tracking");
+        entry.target.querySelectorAll(".magnetic-letter").forEach((letter) => { letter.style.transform = ""; });
+      });
+    }, { rootMargin: "180px" });
+    magneticWords.forEach((word) => magneticObserver.observe(word));
+
+    let latestPointer = null;
+    let textFrame = 0;
+    const updateMagneticText = () => {
+      textFrame = 0;
+      if (!latestPointer) return;
+      const { x: pointerX, y: pointerY } = latestPointer;
+      const wordStates = [];
+      for (const word of nearbyWords) {
+        const bounds = word.getBoundingClientRect();
+        const closestX = Math.max(bounds.left, Math.min(pointerX, bounds.right));
+        const closestY = Math.max(bounds.top, Math.min(pointerY, bounds.bottom));
+        const distance = Math.hypot(pointerX - closestX, pointerY - closestY);
+        const strength = Math.max(0, 1 - distance / 155);
+        wordStates.push({ word, strength });
+      }
+      wordStates.forEach(({ word, strength }) => {
+        if (!strength && !word.classList.contains("is-tracking")) return;
+        word.classList.toggle("is-tracking", strength > 0.18);
+        word.querySelectorAll(".magnetic-letter").forEach((letter) => {
+          if (!strength) {
+            letter.style.transform = "";
+            return;
+          }
+          const letterBounds = letter.getBoundingClientRect();
+          const dx = pointerX - (letterBounds.left + letterBounds.width / 2);
+          const dy = pointerY - (letterBounds.top + letterBounds.height / 2);
+          letter.style.transform = `translate(${dx * strength * 0.045}px, ${dy * strength * 0.045}px) scale(${1 + strength * 0.075})`;
+        });
+      });
+    };
+
+    const animateText = (event) => {
       if (event.pointerType === "touch") return;
       trail.push({ x: event.clientX, y: event.clientY, life: 1 });
       if (trail.length > 32) trail.shift();
       if (!trailFrame) trailFrame = requestAnimationFrame(drawTrail);
-
-      for (const letter of titleLetters) {
-        const bounds = letter.getBoundingClientRect();
-        const dx = event.clientX - (bounds.left + bounds.width / 2);
-        const dy = event.clientY - (bounds.top + bounds.height / 2);
-        const distance = Math.hypot(dx, dy);
-        const strength = Math.max(0, 1 - distance / 150);
-        letter.style.transform = `translate(${dx * strength * 0.075}px, ${dy * strength * 0.075}px) scale(${1 + strength * 0.1})`;
-      }
-
-      const titleBounds = accentWord.getBoundingClientRect();
-      accentWord.classList.toggle("is-tracking", event.clientX >= titleBounds.left - 20 && event.clientX <= titleBounds.right + 20 && event.clientY >= titleBounds.top - 30 && event.clientY <= titleBounds.bottom + 30);
+      latestPointer = { x: event.clientX, y: event.clientY };
+      if (!textFrame) textFrame = requestAnimationFrame(updateMagneticText);
     };
 
-    window.addEventListener("pointermove", animateLetters, { passive: true });
+    window.addEventListener("pointermove", animateText, { passive: true });
     window.addEventListener("pagehide", () => {
       cancelAnimationFrame(trailFrame);
+      cancelAnimationFrame(textFrame);
       window.removeEventListener("resize", resizeTrail);
-      window.removeEventListener("pointermove", animateLetters);
+      window.removeEventListener("pointermove", animateText);
+      magneticObserver.disconnect();
     }, { once: true });
   }
 
