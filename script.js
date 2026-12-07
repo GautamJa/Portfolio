@@ -120,7 +120,10 @@ if (gsap && !reduceMotion) {
           fragment.append(word);
           magneticWords.push(word);
         });
-        node.replaceWith(fragment);
+        const textGroup = document.createElement("span");
+        textGroup.className = "magnetic-text";
+        textGroup.append(fragment);
+        node.replaceWith(textGroup);
       });
     });
 
@@ -230,7 +233,7 @@ if (gsap && !reduceMotion) {
     gsap.set(card, { transformPerspective: 1100, transformOrigin: "50% 50%" });
     const rotateXTo = gsap.quickTo(card, "rotationX", { duration: 0.55, ease: "power3.out" });
     const rotateYTo = gsap.quickTo(card, "rotationY", { duration: 0.55, ease: "power3.out" });
-    const art = card.querySelector(".ledger-ui, .crop-art, .navigator-art, .rental-art, .project-screenshot");
+    const art = card.querySelector(".crop-art, .navigator-art, .rental-art, .project-screenshot");
     const artXTo = art && gsap.quickTo(art, "x", { duration: 0.7, ease: "power3.out" });
     const artYTo = art && gsap.quickTo(art, "y", { duration: 0.7, ease: "power3.out" });
 
