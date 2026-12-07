@@ -39,6 +39,55 @@ const gsap = window.gsap;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (gsap && !reduceMotion) {
+  const cursorOrbit = document.querySelector(".cursor-orbit");
+  const accentWord = document.querySelector(".accent-word");
+  const titleLetters = [];
+
+  if (accentWord?.firstChild?.nodeType === Node.TEXT_NODE) {
+    const word = accentWord.firstChild.textContent;
+    const letters = document.createDocumentFragment();
+    for (const character of word) {
+      const letter = document.createElement("span");
+      letter.className = "magnetic-letter";
+      letter.setAttribute("aria-hidden", "true");
+      letter.textContent = character;
+      letters.append(letter);
+      titleLetters.push(letter);
+    }
+    accentWord.firstChild.replaceWith(letters);
+  }
+
+  if (cursorOrbit && window.matchMedia("(pointer: fine)").matches) {
+    const moveX = gsap.quickTo(cursorOrbit, "x", { duration: 0.18, ease: "power3.out" });
+    const moveY = gsap.quickTo(cursorOrbit, "y", { duration: 0.18, ease: "power3.out" });
+    const rotate = gsap.quickTo(cursorOrbit.querySelector(".cursor-orbit__ring"), "rotation", { duration: 0.3, ease: "power2.out" });
+    const animateLetters = (event) => {
+      if (event.pointerType === "touch") return;
+      cursorOrbit.classList.add("is-visible");
+      moveX(event.clientX);
+      moveY(event.clientY);
+      rotate(Math.sin(event.movementX * 0.03) * 12 + Math.cos(event.movementY * 0.03) * 12);
+
+      for (const letter of titleLetters) {
+        const bounds = letter.getBoundingClientRect();
+        const dx = event.clientX - (bounds.left + bounds.width / 2);
+        const dy = event.clientY - (bounds.top + bounds.height / 2);
+        const distance = Math.hypot(dx, dy);
+        const strength = Math.max(0, 1 - distance / 150);
+        letter.style.transform = `translate(${dx * strength * 0.075}px, ${dy * strength * 0.075}px) scale(${1 + strength * 0.1})`;
+      }
+
+      const titleBounds = accentWord.getBoundingClientRect();
+      accentWord.classList.toggle("is-tracking", event.clientX >= titleBounds.left - 20 && event.clientX <= titleBounds.right + 20 && event.clientY >= titleBounds.top - 30 && event.clientY <= titleBounds.bottom + 30);
+    };
+
+    window.addEventListener("pointermove", animateLetters, { passive: true });
+    window.addEventListener("pointerdown", () => gsap.to(cursorOrbit.querySelector(".cursor-orbit__ring"), { scale: 0.82, duration: 0.16, overwrite: true }));
+    window.addEventListener("pointerup", () => gsap.to(cursorOrbit.querySelector(".cursor-orbit__ring"), { scale: 1, duration: 0.32, ease: "elastic.out(1, 0.55)", overwrite: true }));
+    document.documentElement.addEventListener("pointerleave", () => cursorOrbit.classList.remove("is-visible"));
+    document.documentElement.addEventListener("pointerenter", () => cursorOrbit.classList.add("is-visible"));
+  }
+
   const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
   intro
     .from(".hero__copy .eyebrow", { y: 16, autoAlpha: 0, duration: 0.65 }, 0.12)

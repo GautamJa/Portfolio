@@ -22,6 +22,14 @@ button { font: inherit; }
 .site-shell { overflow: hidden; }
 .scroll-progress { position: fixed; z-index: 120; inset: 0 0 auto; height: 2px; pointer-events: none; }
 .scroll-progress span { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--acid), var(--violet)); transform: scaleX(var(--scroll-progress, 0)); transform-origin: left center; box-shadow: 0 0 12px rgba(130, 183, 255, .55); }
+.cursor-orbit { position: fixed; z-index: 110; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.cursor-orbit.is-visible { opacity: 1; }
+.cursor-orbit__ring { position: absolute; top: -34px; left: 15px; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid rgba(130,183,255,.68); border-radius: 50%; background: radial-gradient(circle, rgba(130,183,255,.08), rgba(130,183,255,.015) 65%, transparent); box-shadow: 0 0 22px rgba(130,183,255,.14), inset 0 0 14px rgba(130,183,255,.06); backdrop-filter: blur(2px); }
+.cursor-orbit__ring::before, .cursor-orbit__ring::after { content: ""; position: absolute; background: rgba(165,211,255,.62); }
+.cursor-orbit__ring::before { width: 1px; height: 61px; }
+.cursor-orbit__ring::after { width: 61px; height: 1px; }
+.cursor-orbit__ring i { width: 5px; height: 5px; border-radius: 50%; background: #c4efff; box-shadow: 0 0 12px #82b7ff; }
+.cursor-orbit__satellite { position: absolute; top: -41px; left: 52px; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 11px var(--cyan); }
 .skip-link { position: fixed; top: 12px; left: 12px; z-index: 200; transform: translateY(-150%); padding: 10px 14px; color: var(--bg); background: var(--acid); border-radius: 4px; }
 .skip-link:focus { transform: translateY(0); }
 
@@ -47,6 +55,8 @@ button { font: inherit; }
 .eyebrow__divider { color: #465150; padding: 0 8px; }
 .hero h1 { margin: 28px 0 22px; font-size: clamp(56px, 7.25vw, 112px); line-height: .98; letter-spacing: -.085em; font-weight: 600; }
 .accent-word { color: var(--acid); }
+.accent-word .magnetic-letter { display: inline-block; will-change: transform, color; transition: color .24s ease; }
+.accent-word.is-tracking .magnetic-letter { color: #b8f7e1; }
 .word-period { color: var(--cyan); }
 .hero__intro { max-width: 440px; margin: 0; color: #a8b2af; font-size: clamp(14px, 1.15vw, 16px); line-height: 1.85; }
 .hero__actions { margin-top: 32px; display: flex; align-items: center; gap: 27px; }
