@@ -38,6 +38,7 @@ button { font: inherit; }
 .hero::after { content: ""; position: absolute; z-index: -2; inset: 0; pointer-events: none; opacity: .25; background-image: linear-gradient(rgba(130,183,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(130,183,255,.07) 1px,transparent 1px); background-size: 76px 76px; mask-image: linear-gradient(90deg,transparent,black 42%,black 90%,transparent); }
 .hero-pointer-glow { position: absolute; z-index: 0; top: var(--cursor-y, 50%); left: var(--cursor-x, 50%); width: 310px; height: 310px; border-radius: 50%; opacity: 0; pointer-events: none; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(102, 240, 207, .16), rgba(85, 195, 176, .06) 35%, transparent 72%); filter: blur(6px); transition: opacity .45s ease; }
 .hero.has-pointer .hero-pointer-glow { opacity: 1; }
+.hero-3d-scene { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero__copy { max-width: 670px; position: relative; z-index: 2; }
 .eyebrow { margin: 0; color: var(--faint); font: 10px/1.5 var(--mono); letter-spacing: .12em; }
 .status-dot, .visual-note__dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 14px rgba(130, 183, 255, .72); vertical-align: 1px; }
@@ -97,6 +98,7 @@ button { font: inherit; }
 .project-card { min-width: 0; }
 .project-card__visual { height: clamp(235px, 29vw, 370px); position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(255, 255, 255, .09); background: #11191c; transform-style: preserve-3d; will-change: transform; transition: border-color .3s ease; }
 .project-card__visual:hover { border-color: rgba(130, 183, 255, .56); }
+.project-screenshot { position: absolute; inset: 0; width: 100%; height: 100%; padding: 12px; object-fit: contain; background: #e9e4cf; transform: translateZ(24px); will-change: transform; }
 .project-card__visual::before { content: ""; position: absolute; z-index: 1; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at var(--card-x, 50%) var(--card-y, 50%), rgba(130, 183, 255, .2), transparent 44%); transition: opacity .25s ease; }
 .project-card__visual.is-pointed::before { opacity: 1; }
 .project-card__arrow { position: absolute; top: 15px; right: 16px; width: 35px; height: 35px; display: grid; place-items: center; color: var(--ink); background: rgba(8, 13, 15, .54); border: 1px solid rgba(255, 255, 255, .24); border-radius: 50%; font-size: 14px; transition: background .2s ease, color .2s ease; }

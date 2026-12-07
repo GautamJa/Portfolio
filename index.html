@@ -19,6 +19,7 @@
       { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
     </script>
     <script type="module" src="portrait.js"></script>
+    <script type="module" src="hero-3d.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -39,6 +40,7 @@
       <main id="main">
         <section class="hero" id="home" aria-labelledby="hero-title">
           <div class="hero-pointer-glow" aria-hidden="true"></div>
+          <canvas class="hero-3d-scene" aria-hidden="true"></canvas>
           <div class="hero__copy">
             <p class="eyebrow"><span class="status-dot"></span> AI ENGINEER <span class="eyebrow__divider">/</span> MACHINE LEARNING</p>
             <h1 id="hero-title">I build<br />ideas into <span class="accent-word">intelligence<span class="word-period">.</span></span></h1>
@@ -84,7 +86,7 @@
 
             <article class="project-card project-card--crop">
               <a class="project-card__visual" href="https://gautamja.github.io/crop-disease-detection-using-cnn/" target="_blank" rel="noreferrer" aria-label="Open Crop Disease Detection project page">
-                <div class="crop-art"><span class="crop-art__grid"></span><span class="crop-art__leaf">✳</span><span class="crop-art__label">LEAF SCAN / 038</span><span class="crop-art__orbit crop-art__orbit--one"></span><span class="crop-art__orbit crop-art__orbit--two"></span></div><span class="project-card__arrow" aria-hidden="true">↗</span>
+                <img class="project-screenshot" src="assets/crop-disease-result.png" alt="Crop disease detection app showing an apple leaf diagnosis" loading="lazy" /><span class="project-card__arrow" aria-hidden="true">↗</span>
               </a>
               <div class="project-card__body"><div class="project-card__top"><span class="project-number">02</span><span class="project-type">AI / COMPUTER VISION</span></div><h3>Crop Disease Detection</h3><p>A CNN-based plant leaf disease classifier with a React interface and Django REST API.</p><div class="tag-row"><span>Python</span><span>CNN</span><span>React</span><span>Django</span></div><div class="project-links"><a href="https://gautamja.github.io/crop-disease-detection-using-cnn/" target="_blank" rel="noreferrer">Project site ↗</a><a href="https://github.com/GautamJa/crop-disease-detection-using-cnn" target="_blank" rel="noreferrer">Source code ↗</a></div><p class="project-note">The frontend is live; the prediction API still needs a public backend deployment.</p></div>
             </article>
