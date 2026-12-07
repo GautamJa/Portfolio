@@ -33,7 +33,7 @@ button { font: inherit; }
 .site-nav a { transition: color .2s ease; }
 .site-nav a:hover, .text-link:hover, .project-links a:hover, .social-links a:hover { color: var(--acid); }
 .site-nav .nav-contact { padding: 10px 15px; border: 1px solid var(--line); border-radius: 999px; color: var(--acid); }
-.nav-contact span { margin-left: 8px; }
+.nav-contact > span[aria-hidden="true"] { margin-left: 8px; }
 .menu-toggle { display: none; }
 
 .hero { min-height: min(790px, calc(100svh - 82px)); padding: 62px clamp(22px, 8vw, 124px) 64px; display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(360px, .97fr); align-items: center; gap: 3vw; position: relative; isolation: isolate; }
@@ -59,7 +59,7 @@ button { font: inherit; }
 .button--primary { color: #101510; background: var(--acid); }
 .button--primary:hover { background: #d7ff94; }
 .text-link { color: #dbe2df; font-size: 12px; transition: color .2s ease; }
-.text-link span { padding-left: 7px; color: var(--acid); }
+.text-link > span[aria-hidden="true"] { padding-left: 7px; color: var(--acid); }
 .hero__meta { margin-top: 66px; display: flex; align-items: center; gap: 16px; color: #65716f; font: 9px var(--mono); letter-spacing: .08em; }
 .hero__meta-line { height: 1px; width: clamp(28px, 5vw, 68px); background: #46514e; }
 .hero__visual { min-height: 570px; position: relative; z-index: 1; display: grid; place-items: center; perspective: 1700px; }
@@ -116,7 +116,7 @@ button { font: inherit; }
 .project-card h3 { margin: 12px 0 7px; font-size: 22px; line-height: 1.25; letter-spacing: -.045em; font-weight: 600; }
 .project-card__body > p { max-width: 520px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
-.tag-row span, .skill-pills span { padding: 5px 9px; color: #b9c3bf; background: rgba(222, 239, 228, .045); border: 1px solid rgba(222, 239, 228, .1); border-radius: 999px; font: 9px var(--mono); }
+.tag-row > span, .skill-pills > span { padding: 5px 9px; color: #b9c3bf; background: rgba(222, 239, 228, .045); border: 1px solid rgba(222, 239, 228, .1); border-radius: 999px; font: 9px var(--mono); }
 .project-links { display: flex; gap: 18px; margin-top: 17px; color: var(--acid); font: 10px var(--mono); }
 .project-links a { transition: color .2s ease; }
 .project-card__body > .project-note { margin-top: 10px; color: #788582; font-size: 10px; }
@@ -170,7 +170,7 @@ button { font: inherit; }
 .about-section__number { color: var(--faint); font: 9px var(--mono); letter-spacing: .1em; }
 .about-section__content { max-width: 690px; }
 .about-section__content h2 { max-width: 640px; margin: 18px 0 20px; font-size: clamp(36px, 4.4vw, 59px); line-height: 1.08; letter-spacing: -.07em; font-weight: 600; }
-.about-section__content h2 span { color: var(--cyan); }
+.about-section__content h2 > span { color: var(--cyan); }
 .about-section__content > p:not(.eyebrow) { max-width: 570px; color: var(--muted); font-size: 13px; line-height: 1.9; }
 .button--outline { margin-top: 16px; color: var(--acid); border: 1px solid rgba(130,183,255,.55); }
 .button--outline:hover { color: #09100b; background: var(--acid); }
@@ -192,9 +192,9 @@ button { font: inherit; }
 .contact-section > * { position: relative; z-index: 1; }
 .contact-section .eyebrow { color: var(--muted); }
 .contact-section h2 { margin: 25px 0 17px; font-size: clamp(58px, 9.4vw, 130px); line-height: .93; letter-spacing: -.095em; font-weight: 600; }
-.contact-section h2 span { color: var(--acid); }
+.contact-section h2 > span { color: var(--acid); }
 .contact-email { width: fit-content; display: flex; align-items: center; gap: 16px; padding-bottom: 7px; border-bottom: 1px solid rgba(207,222,255,.36); font-size: clamp(16px, 2.3vw, 27px); letter-spacing: -.045em; }
-.contact-email span { font-size: .7em; }
+.contact-email > span[aria-hidden="true"] { font-size: .7em; }
 .contact-bottom { margin-top: 85px; padding-top: 19px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); color: var(--muted); font: 10px var(--mono); }
 .social-links { display: flex; gap: clamp(15px, 3vw, 42px); }
 .social-links a, .contact-bottom > a { transition: opacity .2s ease; }
