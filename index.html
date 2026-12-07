@@ -13,7 +13,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
     <script src="script.js" defer></script>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+    </script>
+    <script type="module" src="portrait.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -52,9 +57,10 @@
             <div class="orbit orbit--two"></div>
             <div class="portrait-frame">
               <img class="portrait" src="assets/gautam-jayswal.jpg" alt="Gautam Jayswal" />
+              <canvas class="portrait-canvas" aria-hidden="true"></canvas>
               <div class="portrait-caption"><span>GAUTAM JAYSWAL</span><span>AI ENGINEER · 01</span></div>
             </div>
-            <div class="visual-note"><span class="visual-note__dot"></span> Building with curiosity</div>
+            <div class="visual-note"><span class="visual-note__dot"></span> Move your cursor to interact</div>
           </div>
           <div class="hero__index" aria-hidden="true">01 — 04</div>
         </section>
