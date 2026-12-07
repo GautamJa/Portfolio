@@ -59,6 +59,10 @@ if (gsap && !reduceMotion) {
 
   if (mouseMascot && window.matchMedia("(pointer: fine)").matches) {
     const emoji = mouseMascot.querySelector(".mouse-mascot__emoji");
+    const pupils = [...mouseMascot.querySelectorAll(".mouse-mascot__pupil")].map((pupil) => ({
+      x: gsap.quickTo(pupil, "x", { duration: 0.12, ease: "power2.out" }),
+      y: gsap.quickTo(pupil, "y", { duration: 0.12, ease: "power2.out" }),
+    }));
     const moveX = gsap.quickTo(mouseMascot, "x", { duration: 0.24, ease: "power3.out" });
     const moveY = gsap.quickTo(mouseMascot, "y", { duration: 0.24, ease: "power3.out" });
     const tilt = gsap.quickTo(emoji, "rotation", { duration: 0.32, ease: "power3.out" });
@@ -68,6 +72,13 @@ if (gsap && !reduceMotion) {
       moveX(event.clientX);
       moveY(event.clientY);
       tilt(Math.max(-15, Math.min(15, event.movementX * 1.8)));
+
+      const gazeX = event.clientX - (gsap.getProperty(mouseMascot, "x") + 58);
+      const gazeY = event.clientY - (gsap.getProperty(mouseMascot, "y") - 54);
+      const gazeLength = Math.hypot(gazeX, gazeY) || 1;
+      const pupilX = (gazeX / gazeLength) * 3.7;
+      const pupilY = (gazeY / gazeLength) * 3.7;
+      pupils.forEach((pupil) => { pupil.x(pupilX); pupil.y(pupilY); });
 
       for (const letter of titleLetters) {
         const bounds = letter.getBoundingClientRect();

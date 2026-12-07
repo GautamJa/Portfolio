@@ -22,7 +22,25 @@
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
-    <div class="mouse-mascot" aria-hidden="true"><span class="mouse-mascot__emoji">👀</span><span class="mouse-mascot__spark">✦</span></div>
+    <div class="mouse-mascot" aria-hidden="true">
+      <svg class="mouse-mascot__emoji" viewBox="0 0 100 100" role="presentation">
+        <defs>
+          <radialGradient id="mascot-face" cx="32%" cy="25%"><stop stop-color="#fff49b"/><stop offset=".58" stop-color="#ffd84f"/><stop offset="1" stop-color="#f4a92c"/></radialGradient>
+          <linearGradient id="mascot-shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".56"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="43" fill="#111722" opacity=".7" transform="translate(0 3)"/>
+        <circle cx="50" cy="48" r="42" fill="url(#mascot-face)" stroke="#fff1a2" stroke-width="2"/>
+        <ellipse cx="39" cy="27" rx="26" ry="13" fill="url(#mascot-shine)"/>
+        <ellipse cx="37" cy="46" rx="8" ry="10" fill="#fff"/>
+        <ellipse cx="63" cy="46" rx="8" ry="10" fill="#fff"/>
+        <g class="mouse-mascot__pupil"><circle cx="38" cy="47" r="4.4" fill="#17202d"/><circle cx="36.6" cy="45.5" r="1.4" fill="#fff"/></g>
+        <g class="mouse-mascot__pupil"><circle cx="62" cy="47" r="4.4" fill="#17202d"/><circle cx="60.6" cy="45.5" r="1.4" fill="#fff"/></g>
+        <ellipse cx="28" cy="60" rx="6" ry="3" fill="#ff9a84" opacity=".55"/>
+        <ellipse cx="72" cy="60" rx="6" ry="3" fill="#ff9a84" opacity=".55"/>
+        <path d="M40 64 Q50 75 60 64" fill="none" stroke="#754321" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="mouse-mascot__spark">✦</span>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-shell">
       <header class="site-header">
