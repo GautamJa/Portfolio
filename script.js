@@ -62,10 +62,10 @@ if (gsap && !reduceMotion) {
       const bounds = card.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width;
       const y = (event.clientY - bounds.top) / bounds.height;
-      rotateXTo((0.5 - y) * 13);
-      rotateYTo((x - 0.5) * 15);
-      artXTo?.((0.5 - x) * 18);
-      artYTo?.((0.5 - y) * 14);
+      rotateXTo((0.5 - y) * 20);
+      rotateYTo((x - 0.5) * 24);
+      artXTo?.((0.5 - x) * 30);
+      artYTo?.((0.5 - y) * 24);
       card.style.setProperty("--card-x", `${x * 100}%`);
       card.style.setProperty("--card-y", `${y * 100}%`);
       card.classList.add("is-pointed");
@@ -89,12 +89,12 @@ if (gsap && !reduceMotion) {
     const visualGlow = visual.querySelector(".visual-glow");
     const orb = visual.querySelector(".orb--large");
     const orbit = visual.querySelector(".orbit--one");
-    gsap.set(frame, { transformPerspective: 1200, rotationY: -8, rotationZ: 1, transformOrigin: "50% 50%" });
-    const frameXTo = gsap.quickTo(frame, "x", { duration: 0.65, ease: "power3.out" });
-    const frameYTo = gsap.quickTo(frame, "y", { duration: 0.65, ease: "power3.out" });
-    const frameRXTo = gsap.quickTo(frame, "rotationX", { duration: 0.65, ease: "power3.out" });
-    const frameRYTo = gsap.quickTo(frame, "rotationY", { duration: 0.65, ease: "power3.out" });
-    const frameRZTo = gsap.quickTo(frame, "rotationZ", { duration: 0.65, ease: "power3.out" });
+    gsap.set(frame, { transformPerspective: 1700, rotationY: -12, rotationZ: 1, transformOrigin: "50% 50%" });
+    const frameXTo = gsap.quickTo(frame, "x", { duration: 0.42, ease: "power3.out" });
+    const frameYTo = gsap.quickTo(frame, "y", { duration: 0.42, ease: "power3.out" });
+    const frameRXTo = gsap.quickTo(frame, "rotationX", { duration: 0.42, ease: "power3.out" });
+    const frameRYTo = gsap.quickTo(frame, "rotationY", { duration: 0.42, ease: "power3.out" });
+    const frameRZTo = gsap.quickTo(frame, "rotationZ", { duration: 0.42, ease: "power3.out" });
     const glowXTo = visualGlow && gsap.quickTo(visualGlow, "x", { duration: 0.9, ease: "power3.out" });
     const glowYTo = visualGlow && gsap.quickTo(visualGlow, "y", { duration: 0.9, ease: "power3.out" });
     const orbXTo = orb && gsap.quickTo(orb, "x", { duration: 1.1, ease: "power3.out" });
@@ -111,14 +111,28 @@ if (gsap && !reduceMotion) {
       const visualBounds = visual.getBoundingClientRect();
       const x = (event.clientX - visualBounds.left) / visualBounds.width - 0.5;
       const y = (event.clientY - visualBounds.top) / visualBounds.height - 0.5;
+      const heroX = (event.clientX - heroBounds.left) / heroBounds.width * 2 - 1;
+      const heroY = (event.clientY - heroBounds.top) / heroBounds.height * 2 - 1;
       glowXTo?.(-x * 54);
       glowYTo?.(-y * 44);
       orbXTo?.(-x * 38);
       orbYTo?.(y * 32);
       orbitRotateTo?.(x * 15 + y * 7);
+      frameXTo(-heroX * 22);
+      frameYTo(-heroY * 18);
+      frameRXTo(-heroY * 25);
+      frameRYTo(-12 + heroX * 36);
+      frameRZTo(heroX * 5);
     }, { passive: true });
 
-    hero.addEventListener("pointerleave", () => hero.classList.remove("has-pointer"), { passive: true });
+    hero.addEventListener("pointerleave", () => {
+      hero.classList.remove("has-pointer");
+      frameXTo(0);
+      frameYTo(0);
+      frameRXTo(0);
+      frameRYTo(-12);
+      frameRZTo(1);
+    }, { passive: true });
 
     frame.addEventListener("pointermove", (event) => {
       if (event.pointerType === "touch") return;
@@ -130,11 +144,11 @@ if (gsap && !reduceMotion) {
       frame.style.setProperty("--spot-y", `${y * 100}%`);
       frame.style.setProperty("--pointer-x", `${x * 100}%`);
       frame.style.setProperty("--pointer-y", `${y * 100}%`);
-      frameXTo((x - 0.5) * 19);
-      frameYTo((y - 0.5) * 17);
-      frameRXTo((0.5 - y) * 16);
-      frameRYTo(-8 + (x - 0.5) * 27);
-      frameRZTo(1 + (x - 0.5) * 4);
+      frameXTo((x - 0.5) * 34);
+      frameYTo((y - 0.5) * 26);
+      frameRXTo((0.5 - y) * 30);
+      frameRYTo(-12 + (x - 0.5) * 46);
+      frameRZTo(1 + (x - 0.5) * 8);
     }, { passive: true });
 
     frame.addEventListener("pointerleave", () => {
@@ -142,7 +156,7 @@ if (gsap && !reduceMotion) {
       frameXTo(0);
       frameYTo(0);
       frameRXTo(0);
-      frameRYTo(-8);
+      frameRYTo(-12);
       frameRZTo(1);
     }, { passive: true });
   }
