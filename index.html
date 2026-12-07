@@ -16,12 +16,12 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
     <script src="script.js" defer></script>
     <script type="importmap">
-      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
     </script>
     <script type="module" src="portrait.js"></script>
-    <script type="module" src="companion-3d.js"></script>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-shell">
       <header class="site-header">
@@ -62,11 +62,6 @@
               <canvas class="portrait-canvas" aria-hidden="true"></canvas>
               <span class="photo-target" aria-hidden="true"><i></i></span>
               <div class="portrait-caption"><span>GAUTAM JAYSWAL</span><span>AI ENGINEER · 01</span></div>
-            </div>
-            <div class="pirate-companion">
-              <canvas class="pirate-companion__canvas" aria-hidden="true"></canvas>
-              <button class="pirate-companion__hitbox" type="button" aria-label="Talk with Gautam’s assistant" aria-expanded="false"></button>
-              <div class="pirate-companion__message" role="status" aria-live="polite" aria-hidden="true">Hey! I’m Gautam’s assistant. How can I help you?</div>
             </div>
           </div>
           <div class="hero__index" aria-hidden="true">01 — 04</div>

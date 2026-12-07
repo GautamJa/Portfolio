@@ -21,6 +21,20 @@ if (toggle && nav) {
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 
+const progressRoot = document.querySelector(".scroll-progress");
+let progressFrame = 0;
+function updateScrollProgress() {
+  if (!progressRoot || progressFrame) return;
+  progressFrame = requestAnimationFrame(() => {
+    const range = document.documentElement.scrollHeight - window.innerHeight;
+    progressRoot.style.setProperty("--scroll-progress", range > 0 ? String(window.scrollY / range) : "0");
+    progressFrame = 0;
+  });
+}
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress, { passive: true });
+updateScrollProgress();
+
 const gsap = window.gsap;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -41,6 +55,20 @@ if (gsap && !reduceMotion) {
         autoAlpha: 1,
         duration: 0.78,
         ease: "power3.out",
+        clearProps: "opacity,visibility,transform",
+      });
+      const details = entry.target.matches(".project-card")
+        ? entry.target.querySelectorAll(".project-card__body > *")
+        : entry.target.matches(".skill-group")
+          ? entry.target.querySelectorAll(".skill-pills span")
+          : [];
+      if (details.length) gsap.fromTo(details, { y: 12, autoAlpha: 0 }, {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.42,
+        stagger: 0.055,
+        delay: 0.16,
+        ease: "power2.out",
         clearProps: "opacity,visibility,transform",
       });
       observer.unobserve(entry.target);
