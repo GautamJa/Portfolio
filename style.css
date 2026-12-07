@@ -38,9 +38,24 @@ button { font: inherit; }
 .hero::after { content: ""; position: absolute; z-index: -2; inset: 0; pointer-events: none; opacity: .25; background-image: linear-gradient(rgba(130,183,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(130,183,255,.07) 1px,transparent 1px); background-size: 76px 76px; mask-image: linear-gradient(90deg,transparent,black 42%,black 90%,transparent); }
 .hero-pointer-glow { position: absolute; z-index: 0; top: var(--cursor-y, 50%); left: var(--cursor-x, 50%); width: 310px; height: 310px; border-radius: 50%; opacity: 0; pointer-events: none; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(102, 240, 207, .16), rgba(85, 195, 176, .06) 35%, transparent 72%); filter: blur(6px); transition: opacity .45s ease; }
 .hero.has-pointer .hero-pointer-glow { opacity: 1; }
-.hero-3d-scene { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hero.figure-hover { cursor: grab; }
+.pirate-companion { position: absolute; z-index: 6; top: clamp(0px, 1.8vw, 18px); left: calc(50% + clamp(26px, 5vw, 78px)); width: clamp(116px, 13vw, 166px); transform: translate(-50%, -3%); touch-action: none; }
+.pirate-companion__trigger { width: 100%; display: block; padding: 0; border: 0; background: transparent; cursor: grab; touch-action: none; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .32)); }
+.pirate-companion__trigger:focus-visible { outline: 2px solid var(--acid); outline-offset: 5px; border-radius: 42%; }
+.pirate-figure { width: 100%; height: auto; display: block; overflow: visible; user-select: none; -webkit-user-drag: none; }
+.pirate-body { transform-box: fill-box; transform-origin: center bottom; animation: pirate-idle 2.3s ease-in-out infinite; }
+.pirate-arm { transform-box: view-box; transition: transform .18s ease; }
+.pirate-arm--wave { transform-origin: 171px 161px; animation: pirate-wave .95s ease-in-out infinite alternate; }
+.pirate-face--scared { opacity: 0; transition: opacity .12s ease; }
+.pirate-companion.is-scared .pirate-face--scared { opacity: 1; }
+.pirate-companion.is-scared .pirate-arm--wave { animation: none; transform: rotate(24deg); }
+.pirate-companion.is-scared .pirate-arm--rest { transform-origin: 76px 164px; transform: rotate(-38deg); }
+.pirate-companion__message { position: absolute; z-index: 2; right: 72%; top: 13px; width: 220px; padding: 12px 15px; border: 1px solid rgba(130, 183, 255, .38); border-radius: 13px 13px 3px 13px; color: #edf4ff; background: rgba(12, 19, 31, .94); box-shadow: 0 12px 38px rgba(0, 0, 0, .35), 0 0 24px rgba(89, 148, 255, .11); font-size: 12px; line-height: 1.55; opacity: 0; visibility: hidden; transform: translateY(8px) scale(.96); transform-origin: 100% 100%; transition: opacity .2s ease, visibility .2s ease, transform .2s ease; pointer-events: none; }
+.pirate-companion.is-talking .pirate-companion__message { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
 .hero.is-dragging, .hero.is-dragging * { cursor: grabbing !important; user-select: none; }
+.pirate-companion.is-dragging { z-index: 8; }
+.pirate-companion.is-dragging { transform: translate(-50%, -50%); }
+.pirate-companion.is-dropping { animation: pirate-drop .88s cubic-bezier(.22,.8,.25,1) forwards; pointer-events: none; }
+.pirate-companion.is-returning { animation: pirate-return .85s cubic-bezier(.2,1.35,.35,1) both; }
 .hero__copy { max-width: 670px; position: relative; z-index: 2; }
 .eyebrow { margin: 0; color: var(--faint); font: 10px/1.5 var(--mono); letter-spacing: .12em; }
 .status-dot, .visual-note__dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 14px rgba(130, 183, 255, .72); vertical-align: 1px; }
@@ -203,6 +218,10 @@ button { font: inherit; }
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -13px; } }
 @keyframes orbit-breathe { 0%, 100% { rotate: 0deg; scale: 1; } 50% { rotate: 5deg; scale: 1.04; } }
 @keyframes orbit-counter { to { rotate: 360deg; } }
+@keyframes pirate-idle { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+@keyframes pirate-wave { from { transform: rotate(-12deg); } to { transform: rotate(9deg); } }
+@keyframes pirate-drop { 0% { transform: translate(-50%, -50%) rotate(0) scale(1); opacity: 1; } 19% { transform: translate(-50%, -50%) rotate(-18deg) scale(.95); opacity: 1; } 68% { transform: translate(-50%, calc(-50% + var(--drop-y, 240px))) rotate(24deg) scale(.9); opacity: 1; } 82% { transform: translate(-50%, calc(-50% + var(--drop-y, 240px) - 17px)) rotate(10deg) scale(.88); opacity: 1; } 100% { transform: translate(-50%, calc(-50% + var(--drop-y, 240px) + 18px)) rotate(-12deg) scale(.84); opacity: 0; } }
+@keyframes pirate-return { from { transform: translate(-50%, -160%) rotate(-26deg) scale(.65); opacity: 0; } 70% { transform: translate(-50%, -44%) rotate(8deg) scale(1.04); opacity: 1; } to { transform: translate(-50%, -3%) rotate(0) scale(1); opacity: 1; } }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 @media (max-width: 900px) {

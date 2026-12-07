@@ -19,7 +19,7 @@
       { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
     </script>
     <script type="module" src="portrait.js"></script>
-    <script type="module" src="hero-3d.js"></script>
+    <script src="companion.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -40,7 +40,6 @@
       <main id="main">
         <section class="hero" id="home" aria-labelledby="hero-title">
           <div class="hero-pointer-glow" aria-hidden="true"></div>
-          <canvas class="hero-3d-scene" aria-hidden="true"></canvas>
           <div class="hero__copy">
             <p class="eyebrow"><span class="status-dot"></span> AI ENGINEER <span class="eyebrow__divider">/</span> MACHINE LEARNING</p>
             <h1 id="hero-title">I build<br />ideas into <span class="accent-word">intelligence<span class="word-period">.</span></span></h1>
@@ -63,6 +62,53 @@
               <canvas class="portrait-canvas" aria-hidden="true"></canvas>
               <span class="photo-target" aria-hidden="true"><i></i></span>
               <div class="portrait-caption"><span>GAUTAM JAYSWAL</span><span>AI ENGINEER · 01</span></div>
+            </div>
+            <div class="pirate-companion">
+              <button class="pirate-companion__trigger" type="button" aria-label="Talk with Gautam’s assistant" aria-expanded="false">
+                <svg class="pirate-figure" viewBox="0 0 240 290" role="img" aria-labelledby="pirate-title">
+                  <title id="pirate-title">A waving young pirate in a straw hat</title>
+                  <g class="pirate-body">
+                    <ellipse cx="121" cy="265" rx="49" ry="9" fill="#06101c" opacity=".24" />
+                    <path d="M74 49Q75 12 120 12Q165 12 168 49L191 61Q120 78 49 61Z" fill="#b96837" stroke="#492b25" stroke-width="4" />
+                    <path d="M57 55Q120 47 183 55L200 68Q120 83 40 68Z" fill="#e8a94c" stroke="#492b25" stroke-width="4" />
+                    <path d="M56 59Q121 70 185 58" fill="none" stroke="#db4144" stroke-width="9" />
+                    <path d="M78 52Q87 22 119 23Q150 24 164 53" fill="none" stroke="#e5954b" stroke-width="4" opacity=".75" />
+                    <path d="M76 71Q85 55 101 67L123 75L145 64Q160 58 169 77L163 120Q149 143 120 142Q89 143 76 119Z" fill="#17151c" stroke="#27202a" stroke-width="4" />
+                    <path d="M88 80Q120 64 153 80L158 116Q151 137 121 138Q91 136 84 116Z" fill="#f3b18d" stroke="#653b39" stroke-width="3" />
+                    <path d="M88 85Q97 59 113 75L123 88L132 73Q145 61 155 83L148 89L137 84L125 101L111 86L98 93Z" fill="#211923" />
+                    <path d="M96 104L108 107M132 107L145 103" stroke="#38232a" stroke-width="4" stroke-linecap="round" />
+                    <ellipse cx="105" cy="113" rx="5" ry="6" fill="#39222b" />
+                    <ellipse cx="137" cy="113" rx="5" ry="6" fill="#39222b" />
+                    <path d="M111 127Q121 131 132 126" fill="none" stroke="#793d42" stroke-width="3" stroke-linecap="round" />
+                    <path d="M144 124l4 8" stroke="#8c4745" stroke-width="2" />
+                    <path d="M105 139L103 155L137 155L135 139" fill="#efaa82" stroke="#653b39" stroke-width="3" />
+                    <path d="M93 151L73 162L79 204L120 220L163 202L168 161L145 150L135 161L119 168L104 160Z" fill="#e9433e" stroke="#642c33" stroke-width="4" />
+                    <path d="M104 159L119 170L135 159L141 204L119 215L96 203Z" fill="#f4c88b" stroke="#6d4140" stroke-width="3" />
+                    <circle cx="145" cy="170" r="4" fill="#ffd071" /><circle cx="147" cy="184" r="4" fill="#ffd071" />
+                    <path d="M83 201L119 215L157 201L166 225L148 239L91 239L73 225Z" fill="#355ec0" stroke="#202c5c" stroke-width="4" />
+                    <path d="M94 235L115 235L108 266L89 269L82 263Z" fill="#f0aa82" stroke="#633d45" stroke-width="3" />
+                    <path d="M127 235L150 235L158 262L151 269L132 266Z" fill="#f0aa82" stroke="#633d45" stroke-width="3" />
+                    <path d="M79 264Q96 254 112 266L116 276L77 276Z" fill="#754432" stroke="#39272b" stroke-width="3" />
+                    <path d="M129 266Q146 255 164 265L169 276L130 276Z" fill="#754432" stroke="#39272b" stroke-width="3" />
+                    <g class="pirate-arm pirate-arm--rest">
+                      <path d="M76 163Q63 166 55 184L71 196L90 178Z" fill="#e9433e" stroke="#642c33" stroke-width="4" />
+                      <path d="M57 181L46 191L57 201L73 193Z" fill="#f0aa82" stroke="#633d45" stroke-width="3" />
+                    </g>
+                    <g class="pirate-arm pirate-arm--wave">
+                      <path d="M158 160Q176 152 182 135L174 113L190 103L204 132Q207 149 190 169L169 187Z" fill="#e9433e" stroke="#642c33" stroke-width="4" />
+                      <path d="M175 113Q168 103 174 95L180 89L182 101L186 88Q191 83 191 96L196 88Q202 87 198 101L194 113Z" fill="#f0aa82" stroke="#633d45" stroke-width="3" stroke-linejoin="round" />
+                    </g>
+                    <g class="pirate-face--scared">
+                      <ellipse cx="105" cy="112" rx="10" ry="13" fill="#fff8e8" stroke="#38232a" stroke-width="3" />
+                      <ellipse cx="137" cy="112" rx="10" ry="13" fill="#fff8e8" stroke="#38232a" stroke-width="3" />
+                      <circle cx="106" cy="114" r="4" fill="#38232a" /><circle cx="136" cy="114" r="4" fill="#38232a" />
+                      <ellipse cx="121" cy="128" rx="7" ry="9" fill="#71343b" />
+                      <path d="M185 80Q196 68 202 79L196 95Z" fill="#78ddf5" stroke="#eafaff" stroke-width="2" />
+                    </g>
+                  </g>
+                </svg>
+              </button>
+              <div class="pirate-companion__message" role="status" aria-live="polite">Hey! I’m Gautam’s assistant. How can I help you?</div>
             </div>
           </div>
           <div class="hero__index" aria-hidden="true">01 — 04</div>
