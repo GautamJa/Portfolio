@@ -26,16 +26,20 @@ if (frame && image && canvas && !reduceMotion) {
     varying float vRelief;
     uniform sampler2D uPortrait;
     uniform vec2 uPointer;
+    uniform float uHover;
     uniform float uTime;
 
     void main() {
       vUv = uv;
       vec3 source = texture2D(uPortrait, uv).rgb;
       float luminance = dot(source, vec3(0.2126, 0.7152, 0.0722));
-      float centerDepth = 1.0 - smoothstep(0.16, 0.82, length((uv - 0.5) * vec2(0.9, 1.0)));
-      float relief = (luminance - 0.42) * 0.10 + centerDepth * 0.025;
-      float pointerDepth = (uv.x - 0.5) * uPointer.x * 0.16 + (uv.y - 0.5) * uPointer.y * 0.12;
-      float ripple = sin(uv.x * 8.0 + uTime * 0.22) * sin(uv.y * 7.0 - uTime * 0.18) * 0.003;
+      float centerDepth = 1.0 - smoothstep(0.12, 0.85, length((uv - 0.5) * vec2(0.9, 1.0)));
+      vec2 cursorUV = vec2(0.5 + uPointer.x * 0.34, 0.5 - uPointer.y * 0.31);
+      float cursorDistance = length((uv - cursorUV) * vec2(0.82, 1.0));
+      float cursorBulge = exp(-cursorDistance * 5.2) * 0.19 * uHover;
+      float relief = (luminance - 0.42) * 0.19 + centerDepth * 0.035 + cursorBulge;
+      float pointerDepth = (uv.x - 0.5) * uPointer.x * 0.31 + (uv.y - 0.5) * uPointer.y * 0.27;
+      float ripple = sin(uv.x * 9.0 + uTime * 0.32) * sin(uv.y * 8.0 - uTime * 0.27) * 0.008 * uHover;
       vec3 displaced = position;
       displaced.z += relief + pointerDepth + ripple;
       vRelief = relief + pointerDepth + ripple;
@@ -48,15 +52,17 @@ if (frame && image && canvas && !reduceMotion) {
     varying float vRelief;
     uniform sampler2D uPortrait;
     uniform vec2 uPointer;
+    uniform float uHover;
 
     void main() {
       vec3 portraitColor = texture2D(uPortrait, vUv).rgb;
       vec3 normal = normalize(vec3(-dFdx(vRelief) * 7.0, -dFdy(vRelief) * 7.0, 1.0));
-      vec3 lightDirection = normalize(vec3(0.22 + uPointer.x * 0.6, 0.58 - uPointer.y * 0.4, 1.0));
-      float diffuse = 0.78 + 0.28 * max(dot(normal, lightDirection), 0.0);
-      vec2 highlightPoint = vec2(0.47 + uPointer.x * 0.08, 0.54 - uPointer.y * 0.08);
-      float highlight = exp(-distance(vUv, highlightPoint) * 15.0) * 0.12;
-      vec3 litColor = portraitColor * diffuse + highlight * vec3(0.52, 0.95, 0.82);
+      vec3 lightDirection = normalize(vec3(0.22 + uPointer.x * 0.9, 0.58 - uPointer.y * 0.7, 1.0));
+      float diffuse = 0.69 + 0.42 * max(dot(normal, lightDirection), 0.0);
+      vec2 highlightPoint = vec2(0.5 + uPointer.x * 0.34, 0.5 - uPointer.y * 0.31);
+      float highlight = exp(-distance(vUv, highlightPoint) * 17.0) * 0.42 * uHover;
+      float edgeLight = pow(1.0 - max(normal.z, 0.0), 2.0) * 0.24;
+      vec3 litColor = portraitColor * diffuse + (highlight + edgeLight) * vec3(0.42, 0.96, 0.76);
       gl_FragColor = vec4(litColor, 1.0);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
@@ -67,6 +73,8 @@ if (frame && image && canvas && !reduceMotion) {
     const bounds = frame.getBoundingClientRect();
     const x = THREE.MathUtils.clamp(((event.clientX - bounds.left) / bounds.width - 0.5) * 2, -1, 1);
     const y = THREE.MathUtils.clamp((0.5 - (event.clientY - bounds.top) / bounds.height) * 2, -1, 1);
+    material.uniforms.uHover.value = 1;
+    frame.classList.add("is-active");
     if (targetX && targetY) {
       targetX(x);
       targetY(y);
@@ -77,6 +85,8 @@ if (frame && image && canvas && !reduceMotion) {
   }
 
   function resetPointer() {
+    if (material) material.uniforms.uHover.value = 0;
+    frame.classList.remove("is-active");
     if (targetX && targetY) {
       targetX(0);
       targetY(0);
@@ -107,9 +117,9 @@ if (frame && image && canvas && !reduceMotion) {
     const seconds = time * 0.001;
     material.uniforms.uTime.value = seconds;
     material.uniforms.uPointer.value.set(pointer.x, pointer.y);
-    mesh.rotation.y += (pointer.x * 0.105 - mesh.rotation.y) * 0.09;
-    mesh.rotation.x += (-pointer.y * 0.075 - mesh.rotation.x) * 0.09;
-    mesh.rotation.z += (pointer.x * -0.014 - mesh.rotation.z) * 0.08;
+    mesh.rotation.y += (pointer.x * 0.23 - mesh.rotation.y) * 0.09;
+    mesh.rotation.x += (-pointer.y * 0.17 - mesh.rotation.x) * 0.09;
+    mesh.rotation.z += (pointer.x * -0.04 - mesh.rotation.z) * 0.08;
     renderer.render(scene, camera);
   }
 
@@ -138,6 +148,7 @@ if (frame && image && canvas && !reduceMotion) {
           uPortrait: { value: texture },
           uPointer: { value: new THREE.Vector2() },
           uTime: { value: 0 },
+          uHover: { value: 0 },
         },
         vertexShader,
         fragmentShader,

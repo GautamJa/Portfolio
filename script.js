@@ -50,22 +50,100 @@ if (gsap && !reduceMotion) {
   document.querySelectorAll(".project-card, .skill-group, .about-section__content").forEach((element) => revealObserver.observe(element));
 
   document.querySelectorAll(".project-card__visual").forEach((card) => {
-    gsap.set(card, { transformPerspective: 900, transformOrigin: "50% 50%" });
-    const rotateXTo = gsap.quickTo(card, "rotationX", { duration: 0.45, ease: "power3.out" });
-    const rotateYTo = gsap.quickTo(card, "rotationY", { duration: 0.45, ease: "power3.out" });
+    gsap.set(card, { transformPerspective: 1100, transformOrigin: "50% 50%" });
+    const rotateXTo = gsap.quickTo(card, "rotationX", { duration: 0.55, ease: "power3.out" });
+    const rotateYTo = gsap.quickTo(card, "rotationY", { duration: 0.55, ease: "power3.out" });
+    const art = card.querySelector(".ledger-ui, .crop-art, .navigator-art, .rental-art");
+    const artXTo = art && gsap.quickTo(art, "x", { duration: 0.7, ease: "power3.out" });
+    const artYTo = art && gsap.quickTo(art, "y", { duration: 0.7, ease: "power3.out" });
 
     card.addEventListener("pointermove", (event) => {
       if (event.pointerType === "touch") return;
       const bounds = card.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-      rotateXTo(-y * 5);
-      rotateYTo(x * 6);
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      rotateXTo((0.5 - y) * 13);
+      rotateYTo((x - 0.5) * 15);
+      artXTo?.((0.5 - x) * 18);
+      artYTo?.((0.5 - y) * 14);
+      card.style.setProperty("--card-x", `${x * 100}%`);
+      card.style.setProperty("--card-y", `${y * 100}%`);
+      card.classList.add("is-pointed");
     }, { passive: true });
 
     card.addEventListener("pointerleave", () => {
       rotateXTo(0);
       rotateYTo(0);
+      artXTo?.(0);
+      artYTo?.(0);
+      card.classList.remove("is-pointed");
     }, { passive: true });
   });
+
+  const hero = document.querySelector(".hero");
+  const visual = document.querySelector(".hero__visual");
+  const frame = document.querySelector(".portrait-frame");
+
+  if (hero && visual && frame) {
+    const glow = hero.querySelector(".hero-pointer-glow");
+    const visualGlow = visual.querySelector(".visual-glow");
+    const orb = visual.querySelector(".orb--large");
+    const orbit = visual.querySelector(".orbit--one");
+    gsap.set(frame, { transformPerspective: 1200, rotationY: -8, rotationZ: 1, transformOrigin: "50% 50%" });
+    const frameXTo = gsap.quickTo(frame, "x", { duration: 0.65, ease: "power3.out" });
+    const frameYTo = gsap.quickTo(frame, "y", { duration: 0.65, ease: "power3.out" });
+    const frameRXTo = gsap.quickTo(frame, "rotationX", { duration: 0.65, ease: "power3.out" });
+    const frameRYTo = gsap.quickTo(frame, "rotationY", { duration: 0.65, ease: "power3.out" });
+    const frameRZTo = gsap.quickTo(frame, "rotationZ", { duration: 0.65, ease: "power3.out" });
+    const glowXTo = visualGlow && gsap.quickTo(visualGlow, "x", { duration: 0.9, ease: "power3.out" });
+    const glowYTo = visualGlow && gsap.quickTo(visualGlow, "y", { duration: 0.9, ease: "power3.out" });
+    const orbXTo = orb && gsap.quickTo(orb, "x", { duration: 1.1, ease: "power3.out" });
+    const orbYTo = orb && gsap.quickTo(orb, "y", { duration: 1.1, ease: "power3.out" });
+    const orbitRotateTo = orbit && gsap.quickTo(orbit, "rotation", { duration: 1.3, ease: "power3.out" });
+
+    hero.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      const heroBounds = hero.getBoundingClientRect();
+      hero.classList.add("has-pointer");
+      hero.style.setProperty("--cursor-x", `${event.clientX - heroBounds.left}px`);
+      hero.style.setProperty("--cursor-y", `${event.clientY - heroBounds.top}px`);
+
+      const visualBounds = visual.getBoundingClientRect();
+      const x = (event.clientX - visualBounds.left) / visualBounds.width - 0.5;
+      const y = (event.clientY - visualBounds.top) / visualBounds.height - 0.5;
+      glowXTo?.(-x * 54);
+      glowYTo?.(-y * 44);
+      orbXTo?.(-x * 38);
+      orbYTo?.(y * 32);
+      orbitRotateTo?.(x * 15 + y * 7);
+    }, { passive: true });
+
+    hero.addEventListener("pointerleave", () => hero.classList.remove("has-pointer"), { passive: true });
+
+    frame.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      const bounds = frame.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      frame.classList.add("is-active");
+      frame.style.setProperty("--spot-x", `${x * 100}%`);
+      frame.style.setProperty("--spot-y", `${y * 100}%`);
+      frame.style.setProperty("--pointer-x", `${x * 100}%`);
+      frame.style.setProperty("--pointer-y", `${y * 100}%`);
+      frameXTo((x - 0.5) * 19);
+      frameYTo((y - 0.5) * 17);
+      frameRXTo((0.5 - y) * 16);
+      frameRYTo(-8 + (x - 0.5) * 27);
+      frameRZTo(1 + (x - 0.5) * 4);
+    }, { passive: true });
+
+    frame.addEventListener("pointerleave", () => {
+      frame.classList.remove("is-active");
+      frameXTo(0);
+      frameYTo(0);
+      frameRXTo(0);
+      frameRYTo(-8);
+      frameRZTo(1);
+    }, { passive: true });
+  }
 }
